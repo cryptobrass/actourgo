@@ -67,7 +67,7 @@ function Index() {
         <div className="absolute inset-0 bg-gradient-overlay" />
         <div className="container-x relative flex h-full flex-col justify-center text-primary-foreground">
           <p className="uppercase tracking-[0.3em] text-sm text-primary-glow">Actour GO</p>
-          <h1 key={i} className="mt-4 font-display text-5xl md:text-7xl font-bold max-w-3xl animate-in fade-in slide-in-from-bottom-4 duration-700">{slides[i].title}</h1>
+          <h1 key={i} className="mt-4 font-display text-5xl md:text-7xl font-bold max-w-3xl animate-in fade-in slide-in-from-bottom-4 duration-700">{slides[i]?.title}</h1>
           <p className="mt-6 max-w-xl text-primary-foreground/85">Discover handpicked journeys, exclusive offers and unforgettable experiences — all planned by our travel specialists.</p>
           <div className="mt-8 flex gap-4">
             <Link to="/tours" className="btn-brand">View Promotions</Link>
