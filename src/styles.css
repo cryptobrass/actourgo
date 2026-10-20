@@ -51,6 +51,9 @@
   --color-chart-3: var(--chart-3);
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
+  --color-primary-glow: var(--primary-glow);
+  --font-display: "Outfit", sans-serif;
+  --font-sans: "Figtree", sans-serif;
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
@@ -64,24 +67,26 @@
 :root {
   --radius: 0.625rem;
   --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
+  --foreground: oklch(0.2 0.03 160);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.129 0.042 264.695);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
+  --primary: oklch(0.45 0.13 155);
+  --primary-foreground: oklch(0.99 0.01 150);
+  --primary-glow: oklch(0.82 0.17 145);
+  --primary-deep: oklch(0.26 0.07 160);
   --secondary: oklch(0.968 0.007 247.896);
   --secondary-foreground: oklch(0.208 0.042 265.755);
   --muted: oklch(0.968 0.007 247.896);
   --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
+  --accent: oklch(0.95 0.04 150);
+  --accent-foreground: oklch(0.26 0.07 160);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
   --border: oklch(0.929 0.013 255.508);
   --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
+  --ring: oklch(0.6 0.15 150);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -142,3 +147,17 @@
     color: var(--color-foreground);
   }
 }
+
+@utility container-x { width: 100%; max-width: 80rem; margin-inline: auto; padding-inline: 1.25rem; }
+@utility bg-gradient-brand { background-image: linear-gradient(120deg, var(--primary-deep), var(--primary) 50%, var(--primary-glow)); }
+@utility bg-gradient-deep { background-image: linear-gradient(135deg, var(--primary-deep), var(--primary)); }
+@utility bg-gradient-overlay { background-image: linear-gradient(90deg, color-mix(in oklab, var(--primary-deep) 88%, transparent), color-mix(in oklab, var(--primary) 35%, transparent)); }
+@utility text-gradient { background-image: linear-gradient(90deg, var(--primary), var(--primary-glow)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+@utility shadow-brand { box-shadow: 0 20px 40px -18px color-mix(in oklab, var(--primary) 45%, transparent); }
+@utility btn-brand { display: inline-flex; align-items: center; gap: .5rem; border-radius: 9999px; padding: .75rem 1.75rem; font-weight: 600; color: var(--primary-foreground); background-image: linear-gradient(120deg, var(--primary-deep), var(--primary) 55%, var(--primary-glow)); transition: transform .2s, box-shadow .2s; &:hover { transform: translateY(-2px); box-shadow: 0 12px 24px -10px var(--primary); } }
+@utility btn-ghost { display: inline-flex; align-items: center; border-radius: 9999px; padding: .75rem 1.75rem; font-weight: 600; border: 2px solid var(--primary-foreground); color: var(--primary-foreground); &:hover { background: color-mix(in oklab, var(--primary-foreground) 15%, transparent); } }
+@utility slider-btn { position: absolute; top: 50%; transform: translateY(-50%); display: grid; place-items: center; height: 3rem; width: 3rem; border-radius: 9999px; color: var(--primary-foreground); background: color-mix(in oklab, var(--primary-deep) 50%, transparent); &:hover { background: var(--primary); } }
+@utility eyebrow { text-transform: uppercase; letter-spacing: .25em; font-size: .8rem; font-weight: 600; color: var(--primary); }
+@utility section-title { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; line-height: 1.1; margin-top: .5rem; }
+@utility field { width: 100%; border-radius: .75rem; border: 1px solid var(--input); background: var(--background); padding: .75rem 1rem; outline: none; &:focus { box-shadow: 0 0 0 2px var(--ring); } }
+@layer base { body { font-family: var(--font-sans); } h1,h2,h3,h4 { font-family: var(--font-display); } }
